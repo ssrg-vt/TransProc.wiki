@@ -13,11 +13,11 @@ This repository provides the CRIU wrapper and the compiler toolchain can be foun
 ## Getting Started
 In order to get started with TransProc, we need to:
 
-- Setup an x86-64 + Aarch64 environment (either bare-metal or emulated)
-- Install TransProc within the setup
-- Install the TransProc compiler toolchain to generate tranform-able binaries
-- Build the benchmarks
-- Migrate binaries
+- Setup an x86-64 + Aarch64 environment (either [bare-metal](https://github.com/ssrg-vt/TranProc/wiki/Bare-Metal-Setup) or [emulated](https://github.com/ssrg-vt/TranProc/wiki/Emulated-Environment-Setup))
+- [Install TransProc within the setup](https://github.com/ssrg-vt/TranProc/wiki/Build-TransProc)
+- [Install the TransProc compiler toolchain to generate tranform-able binaries](https://github.com/ssrg-vt/TranProc/wiki/Install-TransProc-Compiler-Toolchain)
+- [Build the benchmarks](https://github.com/ssrg-vt/TranProc/wiki/Build-the-benchmarks)
+- [Migrate binaries](https://github.com/ssrg-vt/TranProc/wiki/Migrate-Binaries)
 
 ## Contacts
 Please contact Abhishek Bapat (abapat28@vt.edu) or Xiaoguang Wang (xiaoguang@vt.edu) for queries and concerns. 
