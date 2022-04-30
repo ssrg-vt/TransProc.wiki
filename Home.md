@@ -1,23 +1,23 @@
 Welcome to the TransProc wiki!
 
-TransProc supports live migration of natively compiled Linux applications across servers with CPUs of different architectures. TransProc not only supports live-migration on VMs but also on bare-metal. 
+TransProc supports live migration of natively compiled Linux applications across CPUs of different architectures. TransProc supports live migration on VMs as well as on bare-metal. 
 
-TransProc builds on top of [criu](https://github.com/checkpoint-restore/criu) to dump a running binary and then transforms the criu generated artifacts to support restoration on servers of different architecture. Currently TransProc supports migration on x86-64 and aarch64 CPUs. TransProc uses LLVM's stack maps to generate stack and register metadata and implements a stack and register transformation logic leveraging the generated metadata. It does this on criu dumped images and hence does not involve injecting transformation runtime within the binary image improving security.
+TransProc builds on top of [CRIU](https://github.com/checkpoint-restore/criu) to dump a running Linux process, and then transforms the CRIU-generated artifacts to restore the process on a CPU of a different architecture. Currently, TransProc supports process migration across x86-64 and aarch64 CPUs. TransProc uses LLVM's stack maps to generate stack and register metadata (e.g., live variable locations at cross-architecture migration points). TransProc leverages the [Popcorn Linux compiler](http://popcornlinux.org/index.php/download/download-arm-x86) for generating this metadata. Using the metadata, TransProc implements a cross-architecture transformation logic on the CRIU-dumped images to transform the process's stack and register format from the source ABI format to the destination ABI format. Since the CRIU-dumped images are transformed externally, the images are devoid of any embedded transformation logic, which improves security (e.g., TransProc's binary images are almost identical to CRIU's images). 
 
-There are two main parts to TransProc:
+TransProc consists of two parts:
 - CRIU wrapper
 - TransProc compiler toolchain
 
-This repository provides the CRIU wrapper and the compiler toolchain can be found on [this](https://github.com/ssrg-vt/popcorn-compiler/tree/stack_pop) branch of the popcorn compiler repository.
+This repository provides the CRIU wrapper. The compiler toolchain can be found on [this](https://github.com/ssrg-vt/popcorn-compiler/tree/stack_pop) branch of the Popcorn compiler repository.
 
 ## Getting Started
-In order to get started with TransProc, we need to:
+To get started with TransProc:
 
-- Setup an x86-64 + Aarch64 environment (either [bare-metal](https://github.com/ssrg-vt/TranProc/wiki/Bare-Metal-Setup) or [emulated](https://github.com/ssrg-vt/TranProc/wiki/Emulated-Environment-Setup))
+- Setup an x86-64 + aarch64 environment (either [bare-metal](https://github.com/ssrg-vt/TranProc/wiki/Bare-Metal-Setup) or [emulated](https://github.com/ssrg-vt/TranProc/wiki/Emulated-Environment-Setup))
 - [Install TransProc within the setup](https://github.com/ssrg-vt/TranProc/wiki/Build-TransProc)
 - [Install the TransProc compiler toolchain to generate tranform-able binaries](https://github.com/ssrg-vt/TranProc/wiki/Install-TransProc-Compiler-Toolchain)
 - [Build the benchmarks](https://github.com/ssrg-vt/TranProc/wiki/Build-the-benchmarks)
 - [Migrate binaries](https://github.com/ssrg-vt/TranProc/wiki/Migrate-Binaries)
 
 ## Contacts
-Please contact Abhishek Bapat (abapat28@vt.edu) or Xiaoguang Wang (xiaoguang@vt.edu) for queries and concerns. 
+Please contact Abhishek Bapat (abapat28@vt.edu) or Xiaoguang Wang (xiaoguang@vt.edu) for any questions. 
