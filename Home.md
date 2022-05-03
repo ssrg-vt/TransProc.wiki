@@ -17,7 +17,7 @@ To get started with TransProc:
 - [Install TransProc within the setup](https://github.com/ssrg-vt/TranProc/wiki/Build-TransProc)
 - [Install the TransProc compiler toolchain to generate tranform-able binaries](https://github.com/ssrg-vt/TranProc/wiki/Install-TransProc-Compiler-Toolchain) (optional)
 - [Build the benchmarks](https://github.com/ssrg-vt/TranProc/wiki/Build-the-benchmarks) (optional)
-- [Migrate processes across architectures](https://github.com/ssrg-vt/TranProc/wiki/Migrate-Binaries)
+- [Migrate processes across architectures](https://github.com/ssrg-vt/TransProc/wiki/Migrate-Processes-across-Different-Architectures)
 
 Note: You can skip the compiler toolchain and benchmark building steps. All the necessary benchmarks are provided within the `test` directory of this repository.
 
