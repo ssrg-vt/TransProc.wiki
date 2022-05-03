@@ -32,14 +32,14 @@ Finally, to trap the process at a migration point run:
 ## Dump
 Once the process is suspended at the migration point, run:
 ```
-~/TranProc/criu-3.15/criu/criu dump -vv -o dump.log -t <pid> --shell-job
+~/TransProc/criu-3.15/criu/criu dump -vv -o dump.log -t <pid> --shell-job
 ```
 This command will dump the process at its state.
 
 ## Recode
 To transform the criu artifacts, such that they can be restored on aarch64, run:
 ```
-~/TranProc/criu-3.15/crit/crit recode . ./aarch64/ aarch64 loop ./bin/ y
+~/TransProc/criu-3.15/crit/crit recode . ./aarch64/ aarch64 loop ./bin/ y
 ```
 This will create a directory called `aarch64`, containing the transformed images.
 
@@ -69,7 +69,7 @@ After copying, destination folder should look like:
 ## Restore
 Once all the files are compied, stay on the destination within the directory and run criu restore:
 ```
-~/TranProc/criu-3.15/criu/criu restore -vv -o restore.log --shell-job
+~/TransProc/criu-3.15/criu/criu restore -vv -o restore.log --shell-job
 ```
 This will spawn the migrated process in a suspended state. Note its pid with the `pidof` command.
 
