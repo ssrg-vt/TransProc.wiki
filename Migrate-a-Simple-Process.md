@@ -1,5 +1,7 @@
 This page demonstrates how to migrate a very simple loop process on the environment that is setup. This page does not contain an explanation of the workflow, instead it just lists the steps. A very detailed explanation of each step can be found [here](https://github.com/ssrg-vt/TransProc/wiki/Migrate-Processes-across-Different-Architectures) and it applies to this example as well.
 
+Is is **highly** recommended to do this on the VMs provided by us to get an understanding of our workflow.
+
 ## Directory Structure 
 Before we start migrating the example we need to make sure that the directory containing binaries for this process exist in the exact same path on both source and destination. It should look like this:
 ```
