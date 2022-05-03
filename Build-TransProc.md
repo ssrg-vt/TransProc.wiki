@@ -1,13 +1,14 @@
 This page shows how to install all the necessary dependencies and build all components of TransProc within the environment setup.
 
-On each node, you need to install the required package first. You can refer to the criu project [page](https://criu.org/Installation) for detailed information. Here is an example of the packages needed for Ubuntu 20.04:
+On **each node** (e.g., VMs), you need to install the required package first. You can refer to the criu project [page](https://criu.org/Installation) for detailed information. Here is an example of the packages needed for Ubuntu 20.04:
 ```
-sudo apt install -y libprotobuf-dev libprotobuf-c-dev protobuf-c-compiler protobuf-compiler python-protobuf pkg-config libnl-3-dev libnet-dev libcap-dev libbsd-dev
+sudo apt install -y libprotobuf-dev libprotobuf-c-dev protobuf-c-compiler protobuf-compiler python-protobuf \
+    pkg-config libnl-3-dev libnet-dev libcap-dev libbsd-dev
 ```
 Build `criu-3.15` and tools for inserting a breakpoint (code migration point):
 ```
 ❯ pwd
-/home/ubuntu/TranProc
+/home/ubuntu/TransProc
 ❯ make -C criu-3.15/
 ❯ make -C tools/
 ```
