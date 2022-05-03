@@ -19,5 +19,7 @@ To get started with TransProc:
 - [Build the benchmarks](https://github.com/ssrg-vt/TranProc/wiki/Build-the-benchmarks) (optional)
 - [Migrate binaries](https://github.com/ssrg-vt/TranProc/wiki/Migrate-Binaries)
 
+Note: You can skip the compiler toolchain and benchmark building steps. All the necessary benchmarks are provided within the `test` directory of this repository.
+
 ## Contacts
 Please contact Abhishek Bapat (abapat28@vt.edu) or Xiaoguang Wang (xiaoguang@vt.edu) for any questions. 
