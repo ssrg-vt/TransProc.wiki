@@ -19,7 +19,10 @@ To get started with TransProc:
 - [Install TransProc within the setup](https://github.com/ssrg-vt/TranProc/wiki/Build-TransProc)
 - [Install the TransProc compiler toolchain to generate tranform-able binaries](https://github.com/ssrg-vt/TranProc/wiki/Install-TransProc-Compiler-Toolchain) (optional)
 - [Build the benchmarks](https://github.com/ssrg-vt/TranProc/wiki/Build-the-benchmarks) (optional)
+- [Migrate a simple process](https://github.com/ssrg-vt/TransProc/wiki/Migrate-a-Simple-Process) (recommended)
 - [Migrate processes across architectures](https://github.com/ssrg-vt/TransProc/wiki/Migrate-Processes-across-Different-Architectures) (advanced)
+
+Note: It is recommended to try the simple process migration on VMs provided by us before moving on to the advanced ones. Once this is done, the user will have a decent understanding on how the setup is supposed to be done and they can start migrating advanced tests on custom built kernels.
 
 Note: You can skip the compiler toolchain and benchmark building steps. All the necessary benchmarks are provided within the `test` directory of this repository.
 
