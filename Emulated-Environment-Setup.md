@@ -4,7 +4,7 @@ We have instrumented two Ubuntu cloud images to serve our purpose. It is **highl
 
 You can also get vanilla ubuntu cloud images from [here](https://cloud-images.ubuntu.com/releases/focal/release/) and follow a setup similar to bare-metal setup. 
 
-Download our [x86-64](https://drive.google.com/file/d/1lJ6eIxk2n7bENoksZ-Zsa8hBR_0Dx7z8/view?usp=sharing) and [aarch64](https://drive.google.com/file/d/1iNrZmyStBgK-n3AlOF6ltV5qLDqIo6Ou/view?usp=sharing) cloud images and host them with qemu. To install x86-64 and aarch64 qemu on an x86-64 host run the following:
+Download our [x86-64](https://drive.google.com/file/d/1JaR_12ERRYQrx5a3S9Sc7rqnuHb9-2OL/view?usp=sharing) and [aarch64](https://drive.google.com/file/d/1UVOIp6T9EpzYRNExiCt20R9q1S6LTpxa/view?usp=sharing) cloud images and host them with qemu. To install x86-64 and aarch64 qemu on an x86-64 host run the following:
 ```
 sudo apt-get install qemu-system-x86-64
 ```
