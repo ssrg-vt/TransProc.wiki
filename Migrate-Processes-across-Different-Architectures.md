@@ -1,7 +1,7 @@
-This page shows how to migrate binaries from x86-64 to aarch64 once the entire setup is in place. The steps demonstrated here are the same for both emulated as well as bare-metal environments.
+This page shows how to migrate a running process from `x86-64` to `aarch64` once the entire setup is in place. The steps demonstrated here are the same for both emulated as well as bare-metal environments.
 
 ## Directory Structure
-To migrate binaries we need to make sure that the ELF images are present on both x86-64 and aarch64 machines in the exact same folder structure. For example if we want to spawn and migrate the `bt` benchmark from SNU_NPB the folder structure should look like this in both x86-64 and aarch64 side:
+To migrate a process, we need to make sure that the ELF images are present on both `x86-64` and `aarch64` machines in the exact same folder structure. For example if we want to spawn and migrate the `bt` benchmark from SNU_NPB the folder structure should look like this in both x86-64 and aarch64 side:
 ```
 .
 ├── bin
