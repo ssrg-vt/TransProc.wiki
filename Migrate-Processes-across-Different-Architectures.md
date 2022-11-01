@@ -40,11 +40,11 @@ The following table lists migration point addresses for all SNU-NPB benchmarks:
 |cg       |0x501052 |
 |dc       |0x503d59 |
 |ep       |0x501557 |
-|ft       |0x5039de |
-|is       |0x501efc |
-|lu       |0x50d2b2 |
+|ft       |0x5039ee |
+|is       |0x501f0c |
+|lu       |0x5036f3 |
 |mg       |0x50155d |
-|sp       |0x50a532 |
+|sp       |0x50a442 |
 |ua       |0x5207ae |
 
 For redis, simply run redis on x86-64:
