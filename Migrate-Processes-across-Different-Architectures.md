@@ -125,3 +125,6 @@ Now run:
 make restore
 ```
 This will spawn the migrated process.
+
+## NOTE:
+Please note that the Makefiles contain two variables a)TRANSPROC and b)DEST which need to be changed. $TRANSPROC needs to be changed to the path to TransProc directory on the servers where heterogeneous migration is to be reproduced and $DEST needs to be changed to the IP address of the aarch64 server.
