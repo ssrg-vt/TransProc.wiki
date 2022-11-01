@@ -25,12 +25,12 @@ There are 4 main steps binary migration:
 ### Suspend
 To suspend any of the SNU-NPB benchmarks at migration points we need to run the following command:
 ```
-~/TranProc/tools/debugger <bin> <addr>
+~/TransProc/tools/debugger <bin> <addr>
 ```
 Where bin is the name of the binary and addr is the address where we need to suspend the application to be able to transform it.
 For eg if we want to transform bt:
 ```
-~/TranProc/tools/debugger bt 0x501242
+~/TransProc/tools/debugger bt 0x501242
 ```
 
 The following table lists migration point addresses for all SNU-NPB benchmarks:
@@ -57,14 +57,14 @@ pidof redis-server
 ```
 Finally, to suspend Redis at the nearest migration point run:
 ```
-~/TranProc/tools/tracer <pid>
+~/TransProc/tools/tracer <pid>
 ```
 Where <pid> is the pid of redis-server
 
 ### Dump
 Once the process is suspended at a migration point use criu dump on it
 ```
-~/TranProc/criu-3.15/criu/criu dump -vv -o dump.log -t <pid> --shell-job
+~/TransProc/criu-3.15/criu/criu dump -vv -o dump.log -t <pid> --shell-job
 ```
 <pid> is the pid of the process to be migrated.
 
@@ -72,11 +72,11 @@ Once the process is suspended at a migration point use criu dump on it
 This is the step that transforms the criu binaries such that they can be restored on aarch64.
 Run:
 ```
-~/TranProc/criu-3.15/crit/crit recode . ./aarch64/ aarch64 <bin_name> ./bin/ y
+~/TransProc/criu-3.15/crit/crit recode . ./aarch64/ aarch64 <bin_name> ./bin/ y
 ```
 Where <bin_name> is the name of the process to be migrated. For eg. run the following for bt:
 ```
-~/TranProc/criu-3.15/crit/crit recode . ./aarch64/ aarch64 bt ./bin/ y
+~/TransProc/criu-3.15/crit/crit recode . ./aarch64/ aarch64 bt ./bin/ y
 ```
 This will create a directory called `aarch64` which will contain the transformed images.
 
@@ -156,7 +156,7 @@ As mentioned previously, the src and destination ssh ports are forwarded to 5555
 ### Restore
 Once all the files are copied, stay on the destination side within the directory where the files were copied and run criu restore:
 ```
-~/TranProc/criu-3.15/criu/criu restore -vv -o restore.log --shell-job
+~/TransProc/criu-3.15/criu/criu restore -vv -o restore.log --shell-job
 ```
 This will spawn the migrated process in a suspended state.
 Note its pid with the `pidof` command.
