@@ -11,6 +11,7 @@ To migrate a process, we need to make sure that the ELF images are present on bo
 ```
 The folder containing the binary bt should contain another directory called bin. This directory should contain both bt_x86-64 and bt_aarch64. The file bt in the outermost directory should be a copy of the x86-64 binary on x86-64 machine and aarch64 binary on aarch64 machine.
 
+## SNU-NPB benchmarks
 In order to create this directory structure: 
 1) Navigate to Transproc directory with the command 
 ```
@@ -35,7 +36,7 @@ There are 4 main steps binary migration:
 
 Once the folder structure is in place, we are now ready to spawn an application and do live heterogeneous migration. We support two types of benchmarks, SNU-NPB benchmarks do not run within a loop and hence need to be manually held at a migration point. Redis runs within a loop and can be scheduled to be held at migration point on demand.
 
-## Spawn
+### Spawn
 This example uses bt as the benchmark that gets live migrated, bt can be replaced with any SNU-NPB benchmarks.
 On the x86-64 server, first navigate to the bt directory in your home directory.
 ```
@@ -47,26 +48,26 @@ To launch bt with the TransProc monitor run:
 make spawn
 ```
 
-## Dump
+### Dump
 Once the process is spawned under the TransProc monitor, it will be suspended at a migration point. To dump it we have another Makefile target it place. You will need another terminal to run the following command from the process' directory context:
 ```
 make dump
 ```
 This command will dump the process.
 
-## Transform
+### Transform
 Now the process is ready to be transformed such that it can be restored on the aarch64 server. Run the following command to transform the images:
 ```
 make transform
 ```
 
-## Scp
+### Scp
 The transformed files are now ready to be copied to the aarch64 server. To do this run:
 ```
 make scp
 ```
 
-## Restore
+### Restore
 In a terminal on the aarch64 server, navigate to the bt directory inside your home directory with the command:
 ```
 cd ~/bt/
@@ -76,6 +77,7 @@ Now run the following command to restore the process:
 make restore
 ```
 
+## Redis
 For redis, first create the redis directory structure by navigating to /path/to/TransProc/test/redis and run the script:
 `./setup-x86.sh` and x86-64 the server and `./setup-arm.sh` on the arm server.
 
