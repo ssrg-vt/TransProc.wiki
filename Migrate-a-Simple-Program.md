@@ -72,8 +72,3 @@ Once all the files are compied, stay on the destination within the directory and
 ~/TransProc/criu-3.15/criu/criu restore -vv -o restore.log --shell-job
 ```
 This will spawn the migrated process in a suspended state. Note its pid with the `pidof` command.
-
-Run the following to continue the transformed application:
-```
-kill -SIGCONT <pid>
-```
