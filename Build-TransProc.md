@@ -21,10 +21,10 @@ After this step, you should have CRIU/CRIT binaries generated:
 attach_pid  debugger  tracer ...
 ```
 The python code provided in this repository has the following dependencies:
-`pyelftools, jsonpath-ng, pyro4, psutil and scp`.
+`pyelftools, jsonpath-ng, pyro4, psutil ,scp, protobuf==3.20, capstone, keystone and keystone-engine`.
 Install them as follows:
 ```
-pip install pyelftools jsonpath-ng pyro4 psutil scp
+pip install pyelftools jsonpath-ng pyro4 psutil scp protobuf==3.20 capstone keystone keystone-engine
 ```
 Do the above for both pip2 (python2) and pip3 (python3).
 Although this code is tested for both python2 and python3, it is strongly recommended to use python3 and pip3. 
