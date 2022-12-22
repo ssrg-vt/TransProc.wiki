@@ -20,11 +20,10 @@ After this step, you should have CRIU/CRIT binaries generated:
 ❯ ls tools
 attach_pid  debugger  tracer ...
 ```
-The python code provided in this repository has the following dependencies:
+The code provided in this repository has the following dependencies on python3 modules:
 `pyelftools, jsonpath-ng, pyro4, psutil ,scp, protobuf==3.20, capstone, keystone and keystone-engine`.
 Install them as follows:
 ```
-pip install pyelftools jsonpath-ng pyro4 psutil scp protobuf==3.20 capstone keystone keystone-engine
+python3 -m pip install pyelftools jsonpath-ng pyro4 psutil scp protobuf==3.20 capstone keystone keystone-engine
 ```
-Do the above for both pip2 (python2) and pip3 (python3).
-Although this code is tested for both python2 and python3, it is strongly recommended to use python3 and pip3. 
+> **_NOTE:_**  This project's process migration and stack-shuffling features have been tested using **python 3.8**. It is recommended to use the python2 interpreter only for `criu dump and restore`. The *Makefiles* provided within the `test` directory can be used as a reference to decide on the python interpreter versions. 
